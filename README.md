@@ -69,3 +69,32 @@ Os testes em `src/test/java` verificam os dados das entidades, validações, ví
 ## Declaração de uso de IA
 
 Foi utilizado o modelo **OpenAI GPT-6 (Codex)** como apoio na implementação das entidades e do fluxo básico, na criação dos testes automatizados e na atualização desta documentação. O código e a documentação devem ser revisados pela equipe antes da entrega. Esta declaração cobre o trabalho da Parte 1 registrado neste repositório.
+
+## Parte 2 - Extensão
+
+Ao concluir a matrícula, o `App` mostra a notificação da aluna, simula o envio de um e-mail no console e emite os certificados de conclusão e de horas complementares.
+
+No **Observer**, a matrícula avisa os observadores assim que muda para `CONCLUIDA`. O `App` registra o `NotificadorAluno`, o `NotificadorEmail` e dois `EmissorCertificado` antes de chamar `concluirCurso()`.
+
+No **Factory Method**, cada emissor recebe o criador do certificado que vai emitir. Um usa `CriadorCertificadoConclusao`, e o outro usa `CriadorCertificadoHorasComplementares` para criar o novo `CertificadoHorasComplementares`. A emissão manual no `App` foi substituída por esses dois emissores.
+
+### Como testar
+
+Execute na pasta `course-platform`.
+
+```bash
+mvn test
+mvn compile
+java -cp target/classes br.edu.satc.App
+```
+
+Confira no console a notificação, o e-mail simulado e os dois certificados. O programa também exibe os dados do curso, da aluna e da matrícula.
+
+### Contribuições da equipe extensora
+
+| Integrante | Contribuição |
+| --- | --- |
+| Gabriel Maciel | Certificado de horas complementares (Factory Method) |
+| Pedro Harter | Notificação por e-mail (Observer) |
+| Wilian Vieira | Emissor de certificados na conclusão da matrícula (Observer e Factory Method) |
+| Nicolas Machado | Atualização do App e do README |
