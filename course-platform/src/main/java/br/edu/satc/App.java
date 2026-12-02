@@ -16,12 +16,11 @@ public class App {
         System.out.println("Data da matrícula: " + matricula.getDataMatricula());
 
         matricula.adicionarObservador(new NotificadorAluno());
+        matricula.adicionarObservador(new NotificadorEmail());
+        matricula.adicionarObservador(new EmissorCertificado(new CriadorCertificadoConclusao()));
+        matricula.adicionarObservador(new EmissorCertificado(new CriadorCertificadoHorasComplementares()));
         matricula.concluirCurso();
         System.out.println("Após a conclusão: " + matricula.getStatus());
         System.out.println("Data da conclusão: " + matricula.getDataConclusao());
-
-        CriadorCertificado criadorCertificado = new CriadorCertificadoConclusao();
-        Certificado certificado = criadorCertificado.emitirCertificado(matricula);
-        System.out.println("Certificado emitido: " + certificado.formatar());
     }
 }
